@@ -1,237 +1,68 @@
 <div align="center">
 
-# My Dotfiles
+# Dotfiles
 
-**A keyboard-driven, Gruvbox-themed macOS setup**
+A keyboard-driven macOS setup in Gruvbox Dark.
 
-tiling windows · custom status bar · Neovim IDE · tmux · kitty
+![macOS](https://img.shields.io/badge/macOS-14%2B-282828?style=flat-square&logo=apple&logoColor=ebdbb2)
+![Neovim](https://img.shields.io/badge/Neovim-lazy.nvim-282828?style=flat-square&logo=neovim&logoColor=b8bb26)
+![Lua](https://img.shields.io/badge/Lua-SbarLua-282828?style=flat-square&logo=lua&logoColor=83a598)
+![License](https://img.shields.io/badge/license-MIT-282828?style=flat-square)
 
-![macOS](https://img.shields.io/badge/macOS-14%2B-282828?style=for-the-badge&logo=apple&logoColor=ebdbb2)
-![Neovim](https://img.shields.io/badge/Neovim-lazy.nvim-282828?style=for-the-badge&logo=neovim&logoColor=b8bb26)
-![Lua](https://img.shields.io/badge/Lua-SbarLua-282828?style=for-the-badge&logo=lua&logoColor=83a598)
-![Theme](https://img.shields.io/badge/theme-gruvbox%20dark-282828?style=for-the-badge&labelColor=fe8019)
-
-<img src="screenshots/Gruv_Rice.png" alt="Gruvbox desktop" width="100%">
+<img src="screenshots/Gruv_Rice.png" alt="Desktop with yabai, SketchyBar, kitty and Neovim in Gruvbox Dark" width="100%">
 
 </div>
-
----
 
 ## Contents
 
 - [Overview](#overview)
-- [Window management: yabai + skhd + borders](#window-management)
-- [Status bar: SketchyBar](#status-bar-sketchybar)
-- [Editor: Neovim](#editor-neovim)
-- [Terminal: kitty + tmux + fish](#terminal)
-- [Other tools](#other-tools)
-- [Installation](#installation)
-- [Gallery](#gallery)
-
----
+- [Quick start](#quick-start)
+- [Configuration](#configuration)
+- [Keybindings](#keybindings)
+- [Components](#components)
+- [Credits](#credits)
+- [License](#license)
 
 ## Overview
 
-| Component | Tool | Folder |
+| Component | Tool | Config |
 |---|---|---|
-| Tiling window manager | [yabai](https://github.com/koekeishiya/yabai) | [`yabai/`](yabai) |
+| Window manager | [yabai](https://github.com/koekeishiya/yabai) | [`yabai/`](yabai) |
 | Hotkey daemon | [skhd](https://github.com/koekeishiya/skhd) | [`skhd/`](skhd) |
 | Window borders | [JankyBorders](https://github.com/FelixKratz/JankyBorders) | [`borders/`](borders) |
 | Status bar | [SketchyBar](https://github.com/FelixKratz/SketchyBar) + [SbarLua](https://github.com/FelixKratz/SbarLua) | [`sketchybar/`](sketchybar) |
-| Editor | [Neovim](https://neovim.io) | [`nvim/`](nvim) |
-| Terminal emulator | [kitty](https://sw.kovidgoyal.net/kitty/) | [`kitty/`](kitty) |
+| Editor | [Neovim](https://neovim.io) + [lazy.nvim](https://github.com/folke/lazy.nvim) | [`nvim/`](nvim) |
+| Terminal | [kitty](https://sw.kovidgoyal.net/kitty/) | [`kitty/`](kitty) |
 | Multiplexer | [tmux](https://github.com/tmux/tmux) | [`tmux/`](tmux) |
 | Shell | [fish](https://fishshell.com) | [`fish/`](fish) |
 | File manager | [yazi](https://github.com/sxyazi/yazi) | [`yazi/`](yazi) |
 | PDF viewer | [zathura](https://pwmt.org/projects/zathura/) | [`zathura/`](zathura) |
-| System monitors | btop, htop, neofetch | [`btop/`](btop), [`htop/`](htop), [`neofetch/`](neofetch) |
+| System info | [fastfetch](https://github.com/fastfetch-cli/fastfetch) | [`fastfetch/`](fastfetch) |
+| Monitors | [btop](https://github.com/aristocratos/btop), [htop](https://htop.dev) | [`btop/`](btop), [`htop/`](htop) |
 
-**Font:** [IosevkaTerm Nerd Font](https://www.nerdfonts.com/) everywhere: terminal, bar and editor.
-**Colors:** [Gruvbox Dark](https://github.com/morhetz/gruvbox) across every tool. The wallpaper is in [`wallpaper/`](wallpaper).
+- **Font:** [IosevkaTerm Nerd Font](https://www.nerdfonts.com/) in the terminal, bar and editor.
+- **Colors:** [Gruvbox Dark](https://github.com/morhetz/gruvbox), one palette shared by every tool.
+- **Wallpaper:** [`wallpaper/`](wallpaper).
 
----
+## Quick start
 
-## Window management
-
-### yabai: [`yabai/yabairc`](yabai/yabairc)
-
-- **BSP layout**. New windows open as the second child.
-- **10px** gaps and padding all around.
-- Mouse follows focus. `alt` + left drag moves a window, `alt` + right drag resizes it.
-- Leaves room for the custom bar (`external_bar all:42:0`).
-- Floats System Settings, Calculator, Finder and a few graphics/emulator dev windows.
-- Helper scripts in [`yabai/bin/`](yabai/bin) move windows across spaces on newer macOS releases, without SIP disabled:
-  - `move-to-space.sh`
-  - `drag-to-space` (Swift)
-
-### skhd: [`skhd/skhdrc`](skhd/skhdrc)
-
-| Keys | Action |
-|---|---|
-| `cmd` + `h/j/k/l` | Focus window west/south/north/east |
-| `shift` + `cmd` + `h/j/k/l` | Swap window |
-| `ctrl` + `cmd` + `h/j/k/l` | Warp window |
-| `shift` + `cmd` + `1…7` | Send window to space N |
-| `shift` + `cmd` + `p` / `n` | Send window to previous / next space |
-| `shift` + `cmd` + `m` | Toggle zoom-fullscreen |
-| `shift` + `cmd` + `t` | Toggle float, centered on a grid |
-| `shift` + `cmd` + `e` | Balance the space |
-| `shift` + `cmd` + `r` | Rotate the layout 270° |
-| `shift` + `cmd` + `x` / `y` | Mirror the layout on the x / y axis |
-| `cmd` + `x` | Close window |
-| `ctrl` + `cmd` + `s` / `q` / `r` | Start / stop / restart yabai |
-
-### borders: [`borders/bordersrc`](borders/bordersrc)
-
-- Rounded 2px borders.
-- **Yellow** (`#fabd2f`) on the focused window, grey (`#3c3836`) on the rest, matching the active space and the active tmux window.
-
----
-
-## Status bar: SketchyBar
-
-Written in Lua with [SbarLua](https://github.com/FelixKratz/SbarLua), in [`sketchybar/`](sketchybar). Small C programs ("event providers") feed the live data, so the bar stays light.
-
-> [!NOTE]
-> SbarLua needs **Lua 5.4**. It crashes on 5.5.
-
-**Left side**
-
-- **Apple menu**
-- **Spaces** with an icon for each open app
-- **Front app** name
-- **App menus** you can click (in [`helpers/menus`](sketchybar/helpers/menus))
-
-**Right side**
-
-| Widget | What it shows | Source |
-|---|---|---|
-| **Calendar** | Date and time | `items/calendar.lua` |
-| **Media** | Track that is playing now; popup with playback controls | `items/media.lua` |
-| **Battery** | Charge and charging state; popup with time remaining | `items/widgets/battery.lua` |
-| **Peripherals** | Battery of Bluetooth and Logitech devices | `items/widgets/peripherals.lua` + `ble_battery`, `logi_battery` |
-| **Volume** | Level; click for a slider and output device | `items/widgets/volume.lua` |
-| **Network** | Upload / download in **bits/s** (Kbps, Mbps), same units as speedtest; popup with SSID, IP, mask and router | `items/widgets/wifi.lua` + `network_load` |
-| **CPU** | Live load graph that turns aqua → yellow → orange → red with load; click opens Activity Monitor | `items/widgets/cpu.lua` + `cpu_load` |
-| **Weather** | Condition icon and temperature from [wttr.in](https://wttr.in) (no API key); popup with feels-like, humidity, wind, sunrise/sunset and the next 4 three-hour slots | `items/widgets/weather.lua` |
-
-The event providers build on their own when the bar starts (`helpers/makefile`).
-
----
-
-## Editor: Neovim
-
-A full IDE built on [lazy.nvim](https://github.com/folke/lazy.nvim), with one file per plugin in [`nvim/lua/kir/plugins/`](nvim/lua/kir/plugins). The leader key is `Space`.
-
-<details>
-<summary><b>Plugins</b></summary>
-
-| Area | Plugins |
-|---|---|
-| UI | gruvbox.nvim, alpha (dashboard), lualine, dressing, which-key, todo-comments |
-| Navigation | telescope, nvim-tree, vim-tmux-navigator, vim-maximizer, undotree |
-| Editing | nvim-cmp, autopairs, Comment, surround, substitute |
-| Language | treesitter, lspconfig + mason, conform (formatting), nvim-lint, trouble |
-| Debugging | nvim-dap (+ debugpy) |
-| Notebooks | molten (Jupyter in Neovim) |
-| Writing | vimtex (LaTeX), markdown-preview |
-| Workflow | auto-session, auto-save, toggleterm, lazygit |
-
-</details>
-
-<details>
-<summary><b>Language servers and tools (Mason)</b></summary>
-
-- **Servers:** `tsserver`, `html`, `cssls`, `lua_ls`, `clangd`, `jdtls`, `kotlin_language_server`, `rust_analyzer`, `pyright`, `glsl_analyzer`, `glslls`, `texlab`, `autotools_ls`
-- **Formatters / linters:** `prettier`, `stylua`, `isort`, `black`, `ruff`, `php-cs-fixer` (PSR-12)
-- **Debugging:** `debugpy`
-- Files are formatted on a manual `:w`. Writes made by auto-save are not formatted.
-
-</details>
-
-<details>
-<summary><b>⌨️ Main keymaps</b></summary>
-
-| Keys | Action |
-|---|---|
-| `<leader>ee` / `ef` / `ec` / `er` | File explorer: toggle / reveal current file / collapse / refresh |
-| `<leader>ff` / `fr` | Find files / recent files |
-| `<leader>fs` / `fc` | Live grep / grep word under cursor |
-| `<leader>ft` | Find TODOs |
-| `<leader>sv` / `sh` / `se` / `sx` | Split vertical / horizontal / equalize / close |
-| `<leader>stv` / `sth` | Split and open a terminal |
-| `<leader>tn` / `tp` / `tf` / `tx` | Next tab / previous tab / buffer in new tab / close tab |
-| `<leader>wr` / `ws` | Restore / save session |
-| `<leader>nh` | Clear search highlights |
-| `<C-h/j/k/l>` | Move between Neovim splits **and** tmux panes |
-
-</details>
-
----
-
-## Terminal
-
-### kitty: [`kitty/kitty.conf`](kitty/kitty.conf)
-
-- IosevkaTerm Nerd Font Mono Medium at 15pt.
-- Gruvbox Dark colors in [`gruvbox-dark.conf`](kitty/gruvbox-dark.conf).
-- Hidden titlebar, a steady underline cursor and a powerline tab bar.
-- `option` works as `alt`, and remote control is on.
-
-### tmux: [`tmux/tmux.conf`](tmux/tmux.conf)
-
-- Prefix is **`Ctrl` + `t`**.
-- `prefix` + `v` splits left/right, `prefix` + `h` splits top/bottom. New panes open in the current path.
-- Plugins (managed by TPM): `tmux-sensible`, `vim-tmux-navigator`.
-- Gruvbox "islands" status line in [`gruvbox-islands.conf`](tmux/gruvbox-islands.conf).
-
-### fish: [`fish/config.fish`](fish/config.fish)
-
-- Shell config that loads Miniconda.
-
----
-
-## Other tools
-
-| Tool | Notes |
-|---|---|
-| **yazi** | Gruvbox theme for the terminal file manager |
-| **zathura** | Vim-style PDF viewer; yabai shows it semi-transparent |
-| **btop / htop** | System monitor configs |
-| **neofetch** | Custom layout with hardware and software boxes |
-| **iTerm2** | Older terminal profile, kept for reference |
-| **octave**, **wireshark** | App settings |
-
----
-
-## Installation
-
-> [!WARNING]
-> These files go straight into `~/.config`. **Back up your current config first.**
-
-**1. Install the dependencies** with [Homebrew](https://brew.sh):
+**Requirements:** macOS 14 or later, [Homebrew](https://brew.sh), and the Xcode Command Line Tools (`xcode-select --install`).
 
 ```bash
-brew install koekeishiya/formulae/yabai koekeishiya/formulae/skhd \
-             FelixKratz/formulae/sketchybar FelixKratz/formulae/borders \
-             neovim tmux fish yazi btop lua@5.4
-brew install --cask kitty font-iosevka-term-nerd-font
+git clone https://github.com/GeorgeKiritsis/Dotfiles.git ~/Dotfiles
+cd ~/Dotfiles
+./install.sh --dry-run   # preview every change
+./install.sh --deps      # install packages and link the configs
 ```
 
-**2. Install SbarLua:**
+`install.sh` links each tool folder into `~/.config` on its own, so the rest of your `~/.config` stays untouched. If a config already exists, it is moved to `<name>.backup-<timestamp>` and never deleted. Running the script again is safe.
 
-```bash
-(git clone https://github.com/FelixKratz/SbarLua.git /tmp/SbarLua && cd /tmp/SbarLua && make install && rm -rf /tmp/SbarLua)
-```
+| Flag | Effect |
+|---|---|
+| `--deps` | Install the Homebrew formulae and casks (yabai, skhd, SketchyBar, borders, Neovim, tmux, fish, yazi, btop, fastfetch, kitty, fonts, Lua 5.4) |
+| `--dry-run` | Print what would happen without changing anything |
 
-**3. Clone the repo:**
-
-```bash
-mv ~/.config ~/.config.backup
-git clone git@github.com:GeorgeKiritsis/My-Dotfiles.git ~/.config
-```
-
-**4. Start the services:**
+The script also builds SbarLua and installs the tmux plugin manager if they are missing. Then start the services:
 
 ```bash
 yabai --start-service
@@ -240,28 +71,142 @@ brew services start sketchybar
 brew services start borders
 ```
 
-**5. Install the plugins:**
+Inside tmux, press `prefix` + `I` to install the plugins. Neovim installs its plugins on first launch.
 
-- **tmux:** run `prefix` + `I` to install them with TPM.
-- **Neovim:** they install on the first launch through lazy.nvim.
+> [!NOTE]
+> SbarLua needs **Lua 5.4** (`lua@5.4`), because it does not work with Lua 5.5. zathura is optional and comes from a [third-party tap](https://github.com/homebrew-zathura/homebrew-zathura).
 
-> [!TIP]
-> To set the weather location yourself, change `location` at the top of `sketchybar/items/widgets/weather.lua`. By default wttr.in finds it from your IP.
+## Configuration
 
----
+### Weather location
 
-## Gallery
+The weather widget uses [wttr.in](https://wttr.in) and needs no API key. By default it finds your location from your IP. To set a location, the widget checks these in order:
 
-<div align="center">
+1. The `WEATHER_LOCATION` environment variable, e.g. `Athens,Greece`.
+2. The file `~/.config/sketchybar/weather_location`, which holds one line with the location. The file is git-ignored.
 
-<img src="screenshots/screen1.png" width="100%">
-<img src="screenshots/screen2.png" width="100%">
-<img src="screenshots/screen3.png" width="100%">
+SketchyBar runs as a launchd service, which does not read your shell's environment, so the file is the simplest choice:
 
-</div>
+```bash
+echo "Athens,Greece" > ~/.config/sketchybar/weather_location
+sketchybar --reload
+```
 
----
+To use the environment variable with the service, set it for launchd and restart the service. A variable set this way is cleared on reboot.
 
-<div align="center">
-<sub>Made with too many hours tweaking pixels</sub>
-</div>
+```bash
+launchctl setenv WEATHER_LOCATION "Athens,Greece"
+brew services restart sketchybar
+```
+
+## Keybindings
+
+### Windows (skhd)
+
+| Keys | Action |
+|---|---|
+| `cmd` + `h` `j` `k` `l` | Focus window left / down / up / right |
+| `shift` + `cmd` + `h` `j` `k` `l` | Swap window |
+| `ctrl` + `cmd` + `h` `j` `k` `l` | Warp window |
+| `shift` + `cmd` + `1`–`7` | Send window to space and follow |
+| `shift` + `cmd` + `p` / `n` | Send window to previous / next space |
+| `shift` + `cmd` + `m` | Toggle zoom fullscreen |
+| `shift` + `cmd` + `t` | Toggle floating, centered |
+| `shift` + `cmd` + `e` | Balance space |
+| `shift` + `cmd` + `r` | Rotate layout 270° |
+| `shift` + `cmd` + `x` / `y` | Mirror layout on x / y axis |
+| `cmd` + `x` | Close window |
+| `ctrl` + `cmd` + `s` / `q` / `r` | Start / stop / restart yabai |
+| `alt` + left / right drag | Move / resize window |
+
+### tmux
+
+The prefix is `ctrl` + `t`.
+
+| Keys | Action |
+|---|---|
+| `prefix` + `v` | Split left / right |
+| `prefix` + `h` | Split top / bottom |
+| `ctrl` + `h` `j` `k` `l` | Move between tmux panes and Neovim splits |
+| `prefix` + `I` | Install plugins (TPM) |
+
+### Neovim
+
+The leader key is `space`.
+
+| Keys | Action |
+|---|---|
+| `<leader>ff` / `fr` | Find files / recent files |
+| `<leader>fs` / `fc` | Live grep / grep word under cursor |
+| `<leader>ft` | Find TODOs |
+| `<leader>ee` / `ef` | Toggle file tree / reveal current file |
+| `<leader>sv` / `sh` | Split vertically / horizontally |
+| `<leader>se` / `sx` / `sm` | Equalize / close / maximize split |
+| `<leader>tt` | Toggle terminal |
+| `<leader>tn` / `tp` / `tx` | Next / previous / close tab |
+| `<leader>lg` | LazyGit |
+| `<leader>u` | Undo tree |
+| `<leader>xx` | Diagnostics list (Trouble) |
+| `<leader>wr` / `ws` | Restore / save session |
+| `gd` / `gR` / `gi` | Definition / references / implementations |
+| `K` | Hover documentation |
+| `<leader>ca` / `rn` | Code action / rename |
+| `[d` / `]d` | Previous / next diagnostic |
+| `<leader>ji` / `jl` / `jv` | Molten: init kernel / run line / run selection |
+
+## Components
+
+### Window management
+
+- **yabai** ([`yabairc`](yabai/yabairc)) uses a BSP layout with 10px gaps and leaves room for the bar (`external_bar all:42:0`). System Settings, Calculator, Finder and some dev windows float.
+- **[`yabai/bin/`](yabai/bin)** has helpers that move windows across spaces on recent macOS versions without disabling SIP.
+- **borders** ([`bordersrc`](borders/bordersrc)) draws a rounded 2px border: yellow on the focused window, grey on the others.
+
+### Status bar
+
+SketchyBar is configured in Lua with SbarLua. Small C and Swift event providers in [`helpers/`](sketchybar/helpers) feed it live data and build automatically when the bar starts.
+
+| Widget | Shows |
+|---|---|
+| Spaces | Each space with icons of its open apps |
+| Front app and menus | Active app name and its clickable menu bar items |
+| Media | Current track; popup with playback controls |
+| Weather | Condition and temperature; popup with feels-like, humidity, wind, sunrise and sunset, and the next 12 hours |
+| Network | Upload and download in bits/s; popup with SSID, IP and router |
+| CPU | Load graph whose color changes with load |
+| Volume | Level; popup with a slider and output device |
+| Battery and peripherals | Mac battery, plus Bluetooth and Logitech device batteries |
+| Calendar | Date and time |
+
+### Editor
+
+Neovim with lazy.nvim and one file per plugin in [`nvim/lua/kir/plugins/`](nvim/lua/kir/plugins).
+
+| Area | Plugins |
+|---|---|
+| UI | gruvbox.nvim, alpha, lualine, dressing, which-key, todo-comments |
+| Navigation | telescope, nvim-tree, vim-tmux-navigator, vim-maximizer, undotree |
+| Editing | nvim-cmp, autopairs, Comment, surround, substitute |
+| Language | treesitter, lspconfig + mason, conform, nvim-lint, trouble |
+| Tooling | nvim-dap, molten (Jupyter), vimtex, markdown-preview, toggleterm, lazygit, auto-session |
+
+Language servers: TypeScript, HTML, CSS, Lua, C/C++ (clangd), Java, Kotlin, Rust, Python, GLSL, LaTeX and Autotools. Files are formatted on a manual `:w`; auto-saves are not reformatted.
+
+### Terminal
+
+- **kitty:** IosevkaTerm Nerd Font at 15pt with a hidden titlebar and a powerline tab bar.
+- **tmux:** a Gruvbox status line ([`gruvbox-islands.conf`](tmux/gruvbox-islands.conf)) that matches the bar.
+- **fish:** a minimal shell config that loads Miniconda.
+
+## Credits
+
+- [SketchyBar](https://github.com/FelixKratz/SketchyBar), [SbarLua](https://github.com/FelixKratz/SbarLua) and [JankyBorders](https://github.com/FelixKratz/JankyBorders) by Felix Kratz. The bar layout and event providers are based on his [dotfiles](https://github.com/FelixKratz/dotfiles).
+- [sketchybar-app-font](https://github.com/kvndrsslr/sketchybar-app-font) by kvndrsslr for the app icons.
+- [Gruvbox](https://github.com/morhetz/gruvbox) by Pavel Pertsev, and [gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim) by Ellison Leão.
+- The Neovim layout and keymaps started from [josean-dev/dev-environment-files](https://github.com/josean-dev/dev-environment-files).
+- The yazi theme is based on [gruvbox-dark.yazi](https://github.com/bennyyip/gruvbox-dark.yazi).
+- [yabai](https://github.com/koekeishiya/yabai) and [skhd](https://github.com/koekeishiya/skhd) by koekeishiya.
+
+## License
+
+[MIT](LICENSE)
