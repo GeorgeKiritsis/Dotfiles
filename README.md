@@ -9,6 +9,8 @@ A keyboard-driven macOS setup in Gruvbox Dark.
 ![Lua](https://img.shields.io/badge/Lua-SbarLua-282828?style=flat-square&logo=lua&logoColor=83a598)
 ![License](https://img.shields.io/badge/license-MIT-282828?style=flat-square)
 
+**[Overview](#overview)** · **[Quick start](#quick-start)** · **[Configuration](#configuration)** · **[Keybindings](#keybindings)** · **[Components](#components)** · **[Credits](#credits)** · **[License](#license)**
+
 ### Terminal and fastfetch
 
 <img src="screenshots/fastfetch.png" alt="Floating kitty window running fastfetch over the wallpaper" width="100%">
@@ -18,16 +20,6 @@ A keyboard-driven macOS setup in Gruvbox Dark.
 <img src="screenshots/neovim.png" alt="Neovim dashboard and a Lua config split in tmux" width="100%">
 
 </div>
-
-## Contents
-
-- [Overview](#overview)
-- [Quick start](#quick-start)
-- [Configuration](#configuration)
-- [Keybindings](#keybindings)
-- [Components](#components)
-- [Credits](#credits)
-- [License](#license)
 
 ## Overview
 
