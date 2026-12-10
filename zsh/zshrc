@@ -1,0 +1,29 @@
+# Powerlevel10k instant prompt. Keep this at the top.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Oh My Zsh with Powerlevel10k. The theme and plugins live in $ZSH/custom.
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="powerlevel10k/powerlevel10k"
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
+source "$ZSH/oh-my-zsh.sh"
+
+# Aliases, only for the tools that are installed
+command -v colorls >/dev/null && alias ls='colorls'
+if command -v bat >/dev/null; then
+  alias cat='bat'
+  alias fzfp="fzf --preview='bat {}'"
+  alias v="nvim \$(fzf --preview='bat {}')"
+fi
+alias btop='btop -t'
+alias nv='nvim'
+alias z='zathura'
+
+# Prompt. Run `p10k configure` or edit ~/.p10k.zsh to change it.
+[[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
+
+# Machine-specific setup (conda, SDKs, PATH), kept out of the repo
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

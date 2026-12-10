@@ -23,6 +23,7 @@
 !/yabai/
 !/yazi/
 !/zathura/
+!/zsh/
 
 # Never commit these, even inside allowed folders
 .claude/

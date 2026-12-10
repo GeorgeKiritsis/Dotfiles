@@ -1,26 +1,29 @@
 #!/usr/bin/env bash
 #
-# Link these dotfiles into ~/.config, one folder per tool.
-# Existing configs are moved to <name>.backup-<timestamp>, never deleted.
-# Safe to run more than once.
+# Link these dotfiles into ~/.config, one folder per tool, plus the zsh
+# files into your home folder. Existing configs are moved to
+# <name>.backup-<timestamp>, never deleted. Safe to run more than once.
 
 set -euo pipefail
 
 usage() {
   cat <<EOF
-Usage: ./install.sh [--deps] [--dry-run] [-h|--help]
+Usage: ./install.sh [--deps] [--uninstall] [--dry-run] [-h|--help]
 
-  --deps     Also install the Homebrew formulae and casks this setup uses
-  --dry-run  Print what would happen without changing anything
-  -h, --help Show this help
+  --deps       Also install the Homebrew formulae and casks this setup uses
+  --uninstall  Remove the links and restore the newest backup of each config
+  --dry-run    Print what would happen without changing anything
+  -h, --help   Show this help
 EOF
 }
 
 DEPS=0
+UNINSTALL=0
 DRY_RUN=0
 for arg in "$@"; do
   case "$arg" in
     --deps) DEPS=1 ;;
+    --uninstall) UNINSTALL=1 ;;
     --dry-run) DRY_RUN=1 ;;
     -h | --help) usage; exit 0 ;;
     *) usage >&2; exit 1 ;;
@@ -36,12 +39,18 @@ PACKAGES=(
   sketchybar skhd tmux yabai yazi zathura
 )
 
+# Files linked into $HOME: "<path in repo>:<name in home>"
+HOME_FILES=(
+  zsh/zshrc:.zshrc
+  zsh/p10k.zsh:.p10k.zsh
+)
+
 FORMULAE=(
   koekeishiya/formulae/yabai
   koekeishiya/formulae/skhd
   FelixKratz/formulae/sketchybar
   FelixKratz/formulae/borders
-  neovim tmux fish yazi btop fastfetch jq
+  neovim tmux fish yazi btop fastfetch jq bat fzf
   lua@5.4 switchaudio-osx nowplaying-cli
 )
 
@@ -120,6 +129,49 @@ install_tpm() {
   fi
 }
 
+install_zsh() {
+  info "Checking Oh My Zsh and its plugins"
+  local omz="$HOME/.oh-my-zsh"
+  if [[ -d "$omz" ]]; then
+    skip "Oh My Zsh already installed"
+  else
+    run git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh "$omz"
+  fi
+
+  local repo dst
+  for repo in romkatv/powerlevel10k:themes/powerlevel10k \
+    zsh-users/zsh-autosuggestions:plugins/zsh-autosuggestions \
+    zsh-users/zsh-syntax-highlighting:plugins/zsh-syntax-highlighting; do
+    dst="$omz/custom/${repo#*:}"
+    if [[ -d "$dst" ]]; then
+      skip "${dst##*/} already installed"
+    else
+      run git clone --depth 1 "https://github.com/${repo%%:*}" "$dst"
+    fi
+  done
+}
+
+# Link $1 to $2, moving anything already at $2 to a backup first
+link() {
+  local src="$1" dst="$2"
+  if [[ -L "$dst" && "$(readlink "$dst")" == "$src" ]]; then
+    skip "${dst/#$HOME/~} already linked"
+    return
+  fi
+  if [[ -e "$dst" || -L "$dst" ]]; then
+    run mv "$dst" "$dst.backup-$TIMESTAMP"
+  fi
+  run ln -s "$src" "$dst"
+}
+
+link_home() {
+  info "Linking zsh files into $HOME"
+  local entry
+  for entry in "${HOME_FILES[@]}"; do
+    link "$REPO_DIR/${entry%%:*}" "$HOME/${entry#*:}"
+  done
+}
+
 link_configs() {
   info "Linking configs into $CONFIG_DIR"
   local config_real
@@ -133,28 +185,50 @@ link_configs() {
 
   local name src dst
   for name in "${PACKAGES[@]}"; do
-    src="$REPO_DIR/$name"
-    dst="$CONFIG_DIR/$name"
-    [[ -d "$src" ]] || continue
-
-    if [[ -L "$dst" && "$(readlink "$dst")" == "$src" ]]; then
-      skip "$name already linked"
-      continue
-    fi
-    if [[ -e "$dst" || -L "$dst" ]]; then
-      run mv "$dst" "$dst.backup-$TIMESTAMP"
-    fi
-    run ln -s "$src" "$dst"
+    [[ -d "$REPO_DIR/$name" ]] || continue
+    link "$REPO_DIR/$name" "$CONFIG_DIR/$name"
   done
+}
+
+# Remove a link that points into this repo and restore the newest backup
+unlink_one() {
+  local dst="$1" backup
+  if [[ -L "$dst" && "$(readlink "$dst")" == "$REPO_DIR"/* ]]; then
+    run rm "$dst"
+    backup="$(compgen -G "$dst.backup-*" | sort | tail -n 1 || true)"
+    if [[ -n "$backup" ]]; then
+      run mv "$backup" "$dst"
+    fi
+  elif [[ -e "$dst" ]]; then
+    skip "${dst/#$HOME/~} is not linked to this repo, left alone"
+  fi
+}
+
+uninstall() {
+  info "Removing links and restoring backups"
+  local name entry
+  for name in "${PACKAGES[@]}"; do
+    unlink_one "$CONFIG_DIR/$name"
+  done
+  for entry in "${HOME_FILES[@]}"; do
+    unlink_one "$HOME/${entry#*:}"
+  done
+  info "Done. Packages installed with --deps were left in place"
 }
 
 main() {
   ((DRY_RUN)) && info "Dry run, nothing will be changed"
+  if ((UNINSTALL)); then
+    uninstall
+    return
+  fi
   check_system
   ((DEPS)) && install_deps
   install_sbarlua
   install_tpm
+  install_zsh
   link_configs
+  link_home
 
   info "Done. Start the services with:"
   skip "yabai --start-service && skhd --start-service"
