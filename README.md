@@ -11,6 +11,9 @@ A keyboard-driven macOS setup in Gruvbox Dark.
 
 <img src="screenshots/Gruv_Rice.png" alt="Desktop with yabai, SketchyBar, kitty and Neovim in Gruvbox Dark" width="100%">
 
+<img src="screenshots/fastfetch.png" alt="Floating kitty window running fastfetch over the wallpaper" width="49%">
+<img src="screenshots/neovim.png" alt="Neovim dashboard and a Lua config split in tmux" width="49%">
+
 </div>
 
 ## Contents
