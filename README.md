@@ -27,6 +27,10 @@ A keyboard-driven macOS setup in Gruvbox Dark.
 
 <img src="screenshots/neovim.png" alt="Neovim dashboard and a Lua config split in tmux" width="100%">
 
+### LaTeX in Scribe
+
+<img src="screenshots/scribe.png" alt="Scribe editing a LaTeX paper with the compiled PDF beside it" width="100%">
+
 </div>
 
 ## Overview
