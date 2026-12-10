@@ -43,7 +43,7 @@ A keyboard-driven macOS setup in Gruvbox Dark.
 | File manager | [yazi](https://github.com/sxyazi/yazi) | [`yazi/`](yazi) |
 | PDF viewer | [zathura](https://pwmt.org/projects/zathura/) | [`zathura/`](zathura) |
 | System info | [fastfetch](https://github.com/fastfetch-cli/fastfetch) | [`fastfetch/`](fastfetch) |
-| LaTeX editor | Scribe | none |
+| LaTeX editor | [Scribe](https://github.com/GeorgeKiritsis/Scribe), my own editor | none |
 | Monitors | [btop](https://github.com/aristocratos/btop), [htop](https://htop.dev) | [`btop/`](btop), [`htop/`](htop) |
 
 - **Font:** [IosevkaTerm Nerd Font](https://www.nerdfonts.com/) in the terminal, bar and editor.
