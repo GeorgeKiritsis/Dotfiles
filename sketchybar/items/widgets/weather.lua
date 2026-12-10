@@ -1,8 +1,19 @@
 local colors = require("colors")
 local settings = require("settings")
 
--- wttr.in resolves the location from the IP; set e.g. "Athens" to pin it
-local location = ""
+-- Location (e.g. "Athens,Greece") comes from $WEATHER_LOCATION, or else from
+-- the untracked file `weather_location` next to sketchybarrc. brew services
+-- starts the bar through launchd, which doesn't see shell env vars, hence the
+-- file. With neither set, wttr.in guesses the location from the IP.
+local location = os.getenv("WEATHER_LOCATION") or ""
+if location == "" then
+  local f = io.open(os.getenv("HOME") .. "/.config/sketchybar/weather_location")
+  if f then
+    location = f:read("l") or ""
+    f:close()
+  end
+end
+location = location:gsub("^%s+", ""):gsub("%s+$", ""):gsub(" ", "+")
 local popup_width = 250
 
 -- wttr.in weather codes -> Material Design weather glyphs
