@@ -1,0 +1,45 @@
+# This repo lives in ~/.config, where every app drops its own state (and
+# sometimes credentials, e.g. gh/hosts.yml). Ignore everything by default
+# and opt in only the folders that are part of the rice.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/install.sh
+
+!/borders/
+!/btop/
+!/fastfetch/
+!/fish/
+!/git/
+!/htop/
+!/kitty/
+!/nvim/
+!/screenshots/
+!/sketchybar/
+!/skhd/
+!/tmux/
+!/wallpaper/
+!/yabai/
+!/yazi/
+!/zathura/
+
+# Never commit these, even inside allowed folders
+.claude/
+.DS_Store
+*.bak
+*.backup-*
+*.swp
+*.swo
+*~
+
+# Per-machine state
+fish/fish_variables
+fish/completions/
+fish/conf.d/
+nvim/undo/
+nvim/swap/
+nvim/shada/
+tmux/plugins/
+yazi/cache/
+sketchybar/weather_location
