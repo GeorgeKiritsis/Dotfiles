@@ -9,8 +9,6 @@ A keyboard-driven macOS setup in Gruvbox Dark.
 ![Lua](https://img.shields.io/badge/Lua-SbarLua-282828?style=flat-square&logo=lua&logoColor=83a598)
 ![License](https://img.shields.io/badge/license-MIT-282828?style=flat-square)
 
-<img src="screenshots/Gruv_Rice.png" alt="Desktop with yabai, SketchyBar, kitty and Neovim in Gruvbox Dark" width="100%">
-
 <img src="screenshots/fastfetch.png" alt="Floating kitty window running fastfetch over the wallpaper" width="49%">
 <img src="screenshots/neovim.png" alt="Neovim dashboard and a Lua config split in tmux" width="49%">
 
