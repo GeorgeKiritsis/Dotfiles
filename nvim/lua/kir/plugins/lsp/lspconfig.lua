@@ -148,7 +148,7 @@ return {
                 if vim.fn.executable(local_venv) == 1 then
                   return local_venv
                 end
-                return "/Users/giorgoskir/miniconda3/envs/spyder/bin/python"
+                return vim.fn.expand("~/miniconda3/envs/spyder/bin/python")
               end
 
               lspconfig["pyright"].setup({
