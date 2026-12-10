@@ -9,7 +9,15 @@ A keyboard-driven macOS setup in Gruvbox Dark.
 ![Lua](https://img.shields.io/badge/Lua-SbarLua-282828?style=flat-square&logo=lua&logoColor=83a598)
 ![License](https://img.shields.io/badge/license-MIT-282828?style=flat-square)
 
-**[Overview](#overview)** · **[Quick start](#quick-start)** · **[Configuration](#configuration)** · **[Keybindings](#keybindings)** · **[Components](#components)** · **[Credits](#credits)** · **[License](#license)**
+<p>
+<a href="#overview"><img src="assets/icons/overview.svg" width="16" height="16" align="center"> <b>Overview</b></a> &nbsp;·&nbsp;
+<a href="#quick-start"><img src="assets/icons/quick-start.svg" width="16" height="16" align="center"> <b>Quick start</b></a> &nbsp;·&nbsp;
+<a href="#configuration"><img src="assets/icons/configuration.svg" width="16" height="16" align="center"> <b>Configuration</b></a> &nbsp;·&nbsp;
+<a href="#keybindings"><img src="assets/icons/keybindings.svg" width="16" height="16" align="center"> <b>Keybindings</b></a> &nbsp;·&nbsp;
+<a href="#components"><img src="assets/icons/components.svg" width="16" height="16" align="center"> <b>Components</b></a> &nbsp;·&nbsp;
+<a href="#credits"><img src="assets/icons/credits.svg" width="16" height="16" align="center"> <b>Credits</b></a> &nbsp;·&nbsp;
+<a href="#license"><img src="assets/icons/license.svg" width="16" height="16" align="center"> <b>License</b></a>
+</p>
 
 ### Terminal and fastfetch
 
