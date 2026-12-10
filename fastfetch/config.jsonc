@@ -1,49 +1,33 @@
-// Gruvbox Dark fastfetch config. No "title" module, so user@host is never shown.
+// Ultra minimal Gruvbox Dark fastfetch config: tiny rainbow apple + icon-only keys.
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
-    "type": "builtin",
-    "source": "macos_small",
+    "type": "file",
+    "source": "~/.config/fastfetch/apple.txt",
     "color": {
-      "1": "#b8bb26",
-      "2": "#fabd2f",
-      "3": "#fe8019",
-      "4": "#fb4934",
-      "5": "#d3869b",
-      "6": "#83a598"
+      "1": "38;2;184;187;38",
+      "2": "38;2;250;189;47",
+      "3": "38;2;254;128;25",
+      "4": "38;2;251;73;52",
+      "5": "38;2;211;134;155",
+      "6": "38;2;131;165;152"
     },
-    "padding": { "top": 1, "left": 2, "right": 3 }
+    "padding": { "top": 0, "left": 2, "right": 3 }
   },
   "display": {
     "separator": "  ",
     "color": {
-      "keys": "#fabd2f",
-      "output": "#ebdbb2",
-      "separator": "#928374"
-    },
-    "keyWidth": 9
+      "output": "38;2;235;219;178",
+      "separator": "38;2;146;131;116"
+    }
   },
   "modules": [
-    "break",
-    { "type": "os", "key": " os", "keyColor": "#fe8019" },
-    { "type": "kernel", "key": " kernel", "keyColor": "#fe8019" },
-    { "type": "packages", "key": "󰏖 pkgs", "keyColor": "#fe8019" },
-    { "type": "uptime", "key": "󰅐 uptime", "keyColor": "#fe8019" },
-    "break",
-    { "type": "wm", "key": " wm", "keyColor": "#b8bb26" },
-    { "type": "terminal", "key": " term", "keyColor": "#b8bb26" },
-    { "type": "shell", "key": " shell", "keyColor": "#b8bb26" },
-    { "type": "terminalfont", "key": " font", "keyColor": "#b8bb26" },
-    "break",
-    { "type": "cpu", "key": " cpu", "keyColor": "#83a598", "showPeCoreCount": true },
-    { "type": "gpu", "key": "󰢮 gpu", "keyColor": "#83a598" },
-    { "type": "memory", "key": " mem", "keyColor": "#83a598" },
-    { "type": "disk", "key": "󰋊 disk", "keyColor": "#83a598", "folders": "/" },
-    "break",
-    {
-      "type": "colors",
-      "symbol": "circle",
-      "paddingLeft": 2
-    }
+    { "type": "os", "key": "", "keyColor": "38;2;184;187;38", "format": "{2} {8}" },
+    { "type": "wm", "key": "", "keyColor": "38;2;250;189;47" },
+    { "type": "terminal", "key": "", "keyColor": "38;2;254;128;25" },
+    { "type": "shell", "key": "", "keyColor": "38;2;251;73;52" },
+    { "type": "memory", "key": "󰍛", "keyColor": "38;2;211;134;155", "format": "{1} / {2}" },
+    { "type": "uptime", "key": "󰅐", "keyColor": "38;2;131;165;152" },
+    { "type": "colors", "symbol": "circle", "paddingLeft": 0 }
   ]
 }
